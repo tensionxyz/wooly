@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alfavet Thailand Progress Briefing - Andrew</title>
+  <style>
+    :root {
+      --ink: #10251f;
+      --muted: #5c6d65;
+      --line: #d9e3dc;
+      --paper: #fbfcf8;
+      --panel: #ffffff;
+      --green: #164f33;
+      --green-2: #226344;
+      --blue: #163b57;
+      --gold: #c77f2e;
+      --gold-soft: #f2dfc2;
+      --red: #a13c32;
+      --amber: #b8791c;
+      --ok: #2d7654;
+      --shadow: 0 22px 70px rgba(16, 37, 31, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    .deck-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 20px;
+      background: #eff5ef;
+      border-right: 1px solid var(--line);
+      overflow: auto;
+    }
+
+    .nav-kicker {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .nav-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 25px;
+      line-height: 1.05;
+      color: var(--green);
+      margin: 0 0 18px;
+    }
+
+    .nav-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 26px;
+    }
+
+    nav a {
+      display: block;
+      padding: 9px 10px;
+      border-radius: 8px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+
+    nav a:hover { background: #ddebe2; }
+
+    main {
+      padding: 28px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slide {
+      min-height: calc(100vh - 56px);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 42px 48px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide.compact { min-height: auto; }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--gold));
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin: 0 0 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+      line-height: 1.04;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(48px, 6vw, 84px);
+      max-width: 980px;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.4vw, 58px);
+      max-width: 1040px;
+    }
+
+    h3 {
+      font-size: 25px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .lead {
+      font-size: clamp(20px, 2vw, 27px);
+      color: #31473f;
+      max-width: 980px;
+      margin-top: 22px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: end;
+      min-height: 70vh;
+    }
+
+    .hero-proof {
+      background: var(--green);
+      color: white;
+      padding: 28px;
+      border-radius: 14px;
+    }
+
+    .hero-proof p, .hero-proof .metric-label { color: rgba(255,255,255,0.8); }
+
+    .hero-proof .big-number {
+      font-size: 70px;
+      line-height: 0.9;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .footer-note {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 28px;
+      color: #809087;
+      font-size: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+      background: #fff;
+    }
+
+    .card.dark {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .card.blue {
+      background: #eef5f8;
+      border-color: #c8dce6;
+    }
+
+    .card.gold {
+      background: #fff8ee;
+      border-color: #edd2aa;
+    }
+
+    .card h3, .card h4 {
+      margin: 0 0 9px;
+      color: var(--green);
+    }
+
+    .card.dark h3, .card.dark h4, .card.dark p { color: white; }
+
+    h4 {
+      font-size: 16px;
+      letter-spacing: 0.01em;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .metric {
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 950;
+      color: var(--green);
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 14px 0 0;
+      padding-left: 19px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    li { margin: 7px 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 28px;
+      font-size: 14px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    th {
+      text-align: left;
+      background: #edf5ef;
+      color: var(--green);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      color: #33483f;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #e7f2eb;
+      color: var(--ok);
+    }
+
+    .tag.avoid { background: #fae8e5; color: var(--red); }
+    .tag.careful { background: #fff0d6; color: var(--amber); }
+    .tag.optional { background: #e8f0f6; color: var(--blue); }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .step {
+      border-top: 5px solid var(--green);
+      background: #f8fbf8;
+      border-radius: 10px;
+      padding: 16px;
+      min-height: 180px;
+    }
+
+    .step:nth-child(2) { border-color: var(--blue); }
+    .step:nth-child(3) { border-color: var(--gold); }
+    .step:nth-child(4) { border-color: var(--green-2); }
+    .step:nth-child(5) { border-color: #6d7f72; }
+
+    .step-number {
+      font-weight: 950;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .product-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .product {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product img {
+      width: 100%;
+      height: 92px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .product-role {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    .projection {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 30px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 130px 1fr 110px;
+      align-items: center;
+      gap: 12px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: #34473f;
+      font-weight: 800;
+    }
+
+    .bar-track {
+      height: 18px;
+      border-radius: 999px;
+      background: #e5eee8;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      border-radius: 999px;
+    }
+
+    .quote {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--green);
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 1.1;
+      margin-top: 28px;
+      max-width: 980px;
+    }
+
+    .source-list a {
+      color: var(--blue);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .source-list a:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .deck-shell { grid-template-columns: 1fr; }
+      nav {
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      nav a { display: inline-block; }
+      main { padding: 16px; }
+      .slide { padding: 34px 22px; min-height: auto; }
+      .hero-grid, .grid.two, .grid.three, .grid.four, .projection { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; }
+      .product-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-note { position: static; margin-top: 28px; }
+      table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+
+    @media print {
+      body { background: white; }
+      .deck-shell { display: block; }
+      nav { display: none; }
+      main { padding: 0; max-width: none; }
+      .slide {
+        min-height: 100vh;
+        page-break-after: always;
+        box-shadow: none;
+        border-radius: 0;
+        border: 0;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <nav>
+      <div class="nav-kicker">Andrew Briefing</div>
+      <h2 class="nav-title">Alfavet Thailand Progress Deck</h2>
+      <div class="nav-meta">June 2026. Internal commercial update.</div>
+      <a href="#s1">1. Executive headline</a>
+      <a href="#s2">2. What changed</a>
+      <a href="#s3">3. Sales activity proof</a>
+      <a href="#s4">4. Thailand benchmark</a>
+      <a href="#s5">5. Strategic insight</a>
+      <a href="#s6">6. Product priority</a>
+      <a href="#s7">7. Two commercial tracks</a>
+      <a href="#s8">8. Aggressive projection</a>
+      <a href="#s9">9. Why this can work</a>
+      <a href="#s10">10. Risks and controls</a>
+      <a href="#s11">11. Next 30 days</a>
+      <a href="#s12">12. What I need</a>
+      <a href="#sources">Sources</a>
+    </nav>
+
+    <main>
+      <section id="s1" class="slide">
+        <div class="hero-grid">
+          <div>
+            <p class="kicker">Alfavet Thailand</p>
+            <h1>From exploratory trip to actionable partner pipeline.</h1>
+            <p class="lead">The Bangkok trip created two real commercial paths: a Vet.Recommended route through Dr. Tienchai and Chayapat, and a distributor network route through Paul Nantopol and TPIA.</p>
+          </div>
+          <div class="hero-proof">
+            <div class="metric-label">Current state</div>
+            <div class="big-number">2</div>
+            <p>live Thailand routes: Vet.Recommended for vet-channel execution, Paul Nantopol/TPIA for distributor access and market validation.</p>
+          </div>
+        </div>
+        <div class="footer-note">Prepared for Andrew. Internal briefing. Product claims, availability, import status, DLD classification, and local veterinary protocols remain subject to Thai review.</div>
+      </section>
+
+      <section id="s2" class="slide compact">
+        <p class="kicker">Executive Summary</p>
+        <h2>What changed after Thailand.</h2>
+        <div class="grid four">
+          <div class="card">
+            <div class="metric">1</div>
+            <h4>Senior access became real</h4>
+            <p>Vet.Recommended's managing director Dr. Tienchai assigned GM Chayapat to work with us. That moves this from casual interest to an actionable commercial conversation.</p>
+          </div>
+          <div class="card">
+            <div class="metric">2</div>
+            <h4>The pitch got sharper</h4>
+            <p>We stopped pitching "more supplements." The pitch is now: fill clinical white space without competing with YuMOVE, Oxyfresh, Frontline, or future Vetnique categories.</p>
+          </div>
+          <div class="card">
+            <div class="metric">3</div>
+            <h4>Product focus got disciplined</h4>
+            <p>Lead with recovery, renal, hepatic, and selective acute GI. Avoid mobility, oral care, flea/tick, skin, calming, and daily gut where conflicts are likely.</p>
+          </div>
+          <div class="card">
+            <div class="metric">4</div>
+            <h4>Next step is evidence-led</h4>
+            <p>Thailand is DLD-heavy. The immediate job is not a big commercial promise. It is SKU evidence, claim-safe positioning, registration feasibility, and partner commitment.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s3" class="slide compact">
+        <p class="kicker">Sales Activity Proof</p>
+        <h2>This was not desk research. It was field conversion.</h2>
+        <div class="timeline">
+          <div class="step">
+            <div class="step-number">01</div>
+            <h4>Opened the Alfavet Asia path</h4>
+            <p>Coordinated with Paul Huppert and Ken on RodiCare samples, media center access, English materials, and dog/cat portfolio narrative.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <h4>Created Thailand access</h4>
+            <p>Met Dr. Tienchai at Vet.Recommended, got Chayapat assigned, and captured their portfolio concerns, sales structure, DLD concerns, and partner criteria.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <h4>Activated TPIA network</h4>
+            <p>Identified Paul Nantopol Tantiwongampai as TPIA president and a strong route into serious pet-product distributors, importers, and industry operators.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">04</div>
+            <h4>Built clinical feedback loop</h4>
+            <p>Provided Dr. Mink with Wooly and RodiCare samples, then prepared usage guides and case feedback structure so product experience can become useful evidence.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">05</div>
+            <h4>Converted notes into assets</h4>
+            <p>Built Vet.Recommended V2 pack, product conflict map, SKU priority logic, Dr. Mink usage pack, and next-step requests to Alfavet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s4" class="slide compact">
+        <p class="kicker">Thailand Benchmark</p>
+        <h2>Vet.Recommended has already built a premium vet-channel category before.</h2>
+        <div class="grid three">
+          <div class="card dark">
+            <div class="metric">1992</div>
+            <h4>Hill's distribution start</h4>
+            <p>Public industry coverage states Vet.Recommended had distributed Hill's in Thailand since 1992.</p>
+          </div>
+          <div class="card gold">
+            <div class="metric">10M</div>
+            <h4>THB first-year sales</h4>
+            <p>The same public report says Hill's Thailand sales started at roughly THB 10 million in the first year.</p>
+          </div>
+          <div class="card blue">
+            <div class="metric">238M</div>
+            <h4>THB in 2008</h4>
+            <p>Publicly reported Hill's Thailand sales reached THB 238 million in 2008, up 18% over 2007.</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Why this matters</th>
+              <th>How to use it</th>
+              <th>What not to claim</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>It proves Vet.Recommended can build trust-heavy veterinary categories over time.</td>
+              <td>Use Hill's as a historical benchmark for channel-building capability.</td>
+              <td>Do not claim current Hill's revenue unless Vet.Recommended gives us current figures.</td>
+            </tr>
+            <tr>
+              <td>It shows the team understands vet education, clinic selling, and premium positioning.</td>
+              <td>Position Alfavet as a focused clinical-support platform, not a retail supplement dump.</td>
+              <td>Do not imply Alfavet can copy Hill's scale quickly. DLD timing and SKU fit matter.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s5" class="slide compact">
+        <p class="kicker">Strategic Insight</p>
+        <h2>The strongest signal to Chayapat is what we choose not to sell.</h2>
+        <p class="lead">Vet.Recommended already has powerful brands. The Alfavet pitch has to respect that portfolio, not threaten it.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Vet.Recommended / Vetnique position</th>
+              <th>Alfavet decision</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Joint / mobility</td>
+              <td>YuMOVE</td>
+              <td><span class="tag avoid">Avoid</span></td>
+              <td>Direct conflict with their hero mobility brand.</td>
+            </tr>
+            <tr>
+              <td>Oral / dental</td>
+              <td>Oxyfresh today; Vetnique dental tomorrow</td>
+              <td><span class="tag avoid">Avoid</span></td>
+              <td>Direct current and future portfolio conflict.</td>
+            </tr>
+            <tr>
+              <td>Flea / tick / parasite</td>
+              <td>Frontline</td>
+              <td><span class="tag avoid">Avoid</span></td>
+              <td>Clear conflict with existing prevention franchise.</td>
+            </tr>
+            <tr>
+              <td>Skin / coat / allergy</td>
+              <td>Vetnique Dermabliss platform risk</td>
+              <td><span class="tag avoid">Avoid</span></td>
+              <td>Future overlap risk.</td>
+            </tr>
+            <tr>
+              <td>Calming / behavior</td>
+              <td>Vetnique calming risk</td>
+              <td><span class="tag careful">Deprioritize</span></td>
+              <td>Possible future overlap and not core Alfavet white space.</td>
+            </tr>
+            <tr>
+              <td>Daily gut / probiotics</td>
+              <td>Vetnique Glandex / probiotics risk</td>
+              <td><span class="tag careful">Deprioritize</span></td>
+              <td>Crowded, low differentiation, potential overlap.</td>
+            </tr>
+            <tr>
+              <td>Recovery / convalescence</td>
+              <td>No major current flagship visible</td>
+              <td><span class="tag">Lead</span></td>
+              <td>Clear white space after illness, surgery, hospitalization, or poor intake.</td>
+            </tr>
+            <tr>
+              <td>Renal / hepatic support</td>
+              <td>Limited visible platform</td>
+              <td><span class="tag">Strong priority</span></td>
+              <td>Chronic, vet-led, clinically meaningful categories.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s6" class="slide compact">
+        <p class="kicker">Product Priority</p>
+        <h2>The focused Alfavet basket for Thailand.</h2>
+        <div class="product-strip">
+          <div class="product">
+            <img src="images/reconvales-tonicum-cat.png" alt="ReConvales Tonicum Cat" />
+            <div>
+              <div class="product-title">ReConvales Tonicum Cat</div>
+              <div class="product-role">Lead: feline recovery</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/reconvales-tonicum-dog.png" alt="ReConvales Tonicum Dog" />
+            <div>
+              <div class="product-title">ReConvales Tonicum Dog</div>
+              <div class="product-role">Lead: canine discharge</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/reconvales-energy.png" alt="ReConvales Energy" />
+            <div>
+              <div class="product-title">ReConvales Energy</div>
+              <div class="product-role">Lead: high-calorie recovery</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/reconvales-antiphos.png" alt="ReConvales AntiPhos" />
+            <div>
+              <div class="product-title">AntiPhos / Renal</div>
+              <div class="product-role">Pre-screen: CKD</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/hepatosan.png" alt="HepatoSan" />
+            <div>
+              <div class="product-title">HepatoSan</div>
+              <div class="product-role">Pre-screen: liver</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/diatab.png" alt="Dia Tab" />
+            <div>
+              <div class="product-title">Dia Tab</div>
+              <div class="product-role">Careful: acute GI</div>
+            </div>
+          </div>
+          <div class="product">
+            <img src="images/diapaste-pro.png" alt="DiaPaste PRO" />
+            <div>
+              <div class="product-title">DiaPaste PRO</div>
+              <div class="product-role">Careful: cat/post-antibiotic format</div>
+            </div>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Product / line</th>
+              <th>Decision</th>
+              <th>Thailand logic</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>ReConvales Tonicum Cat</td>
+              <td><span class="tag">Lead</span></td>
+              <td>Best white space: feline recovery, hydration, poor intake, post-discharge support.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>ReConvales Tonicum Dog</td>
+              <td><span class="tag">Lead</span></td>
+              <td>Canine recovery support without touching mobility, oral, parasite, or daily gut.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>ReConvales Energy</td>
+              <td><span class="tag">Lead</span></td>
+              <td>More serious clinic recovery case; high-calorie support for cats and small dogs.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>AntiPhos / renal support</td>
+              <td><span class="tag">Strong priority</span></td>
+              <td>Senior cat and CKD support, but needs DLD and claim review.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Hepatic support</td>
+              <td><span class="tag">Strong priority</span></td>
+              <td>Clinical depth with less retail commoditization; needs claim review.</td>
+            </tr>
+            <tr>
+              <td>6-8</td>
+              <td>Gastro Balance, Dia Tab, DiaPaste PRO</td>
+              <td><span class="tag careful">Use carefully</span></td>
+              <td>Useful, but must be framed as vet-guided acute or recovery-adjacent support, not generic gut wellness.</td>
+            </tr>
+            <tr>
+              <td>9-10</td>
+              <td>Selected FeliGum; RodiCare</td>
+              <td><span class="tag optional">Selective</span></td>
+              <td>FeliGum only where compliance is the story. RodiCare is a separate exotics/small-mammal track.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s7" class="slide compact">
+        <p class="kicker">Commercial Route</p>
+        <h2>Two tracks now run in parallel.</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Track A: Vet.Recommended</h3>
+            <p>Goal: test whether Alfavet can become their recovery and chronic-support platform without conflicting with current or future hero brands.</p>
+            <ul>
+              <li>Owner: Chayapat, assigned by Dr. Tienchai.</li>
+              <li>Near-term ask: DLD feasibility, product evidence review, competitor comparison, and pilot willingness.</li>
+              <li>Best fit: ReConvales, renal, hepatic, careful acute GI.</li>
+              <li>Commercial hook: they already know how to build vet-led premium categories.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Track B: Paul Nantopol / TPIA</h3>
+            <p>Goal: use the association and distributor network to validate market demand, identify importer alternatives, and avoid being trapped by one route.</p>
+            <ul>
+              <li>Owner: Paul Nantopol Tantiwongampai, TPIA president.</li>
+              <li>Near-term ask: 3-5 serious distributor/importer introductions.</li>
+              <li>Best fit: competitor checks, regulatory reality, category demand, pricing norms.</li>
+              <li>Commercial hook: Thailand pet-industry operator network beyond one distributor.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="card gold">
+            <h4>Clinical feedback support</h4>
+            <p>Dr. Mink receives Wooly and RodiCare guidance plus a case-feedback template, so sample usage becomes structured insight instead of scattered anecdotes.</p>
+          </div>
+          <div class="card blue">
+            <h4>Alfavet support needed</h4>
+            <p>Paul Huppert needs to provide product evidence, claim-safe materials, composition, export documents, and any registration precedent from comparable markets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s8" class="slide compact">
+        <p class="kicker">Aggressive Projection</p>
+        <h2>What Thailand can become if Vet.Recommended commits.</h2>
+        <p class="lead">This is an aggressive scenario, not a forecast. It assumes DLD feasibility, Alfavet documentation support, product-market fit, and committed Vet.Recommended field execution.</p>
+        <div class="projection">
+          <div class="card dark">
+            <h3>Commercial ambition</h3>
+            <p class="quote">Build Alfavet as Thailand's vet-led recovery and chronic-support platform.</p>
+            <ul>
+              <li>Do not chase every supplement category.</li>
+              <li>Win post-discharge recovery first.</li>
+              <li>Then expand into renal, hepatic, and careful acute GI.</li>
+              <li>Use Vet.Recommended sales force and TPIA distributor access to widen the funnel.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Revenue scenario after approval</h3>
+            <div class="bar-row">
+              <div>Year 1</div>
+              <div class="bar-track"><div class="bar" style="width: 22%"></div></div>
+              <div>THB 5-10M</div>
+            </div>
+            <div class="bar-row">
+              <div>Year 2</div>
+              <div class="bar-track"><div class="bar" style="width: 45%"></div></div>
+              <div>THB 25-40M</div>
+            </div>
+            <div class="bar-row">
+              <div>Year 3</div>
+              <div class="bar-track"><div class="bar" style="width: 70%"></div></div>
+              <div>THB 60-90M</div>
+            </div>
+            <div class="bar-row">
+              <div>Year 5 stretch</div>
+              <div class="bar-track"><div class="bar" style="width: 100%"></div></div>
+              <div>THB 120-180M</div>
+            </div>
+            <p style="margin-top: 18px;">Context: Hill's was publicly reported at THB 238M in 2008 through Vet.Recommended. A THB 120-180M stretch case would mean Alfavet becomes a meaningful, focused clinical-support platform, not just another imported supplement line.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s9" class="slide compact">
+        <p class="kicker">Why This Can Work</p>
+        <h2>The thesis is credible only if we stay narrow.</h2>
+        <div class="grid three">
+          <div class="card">
+            <h3>1. Proven vet-channel builder</h3>
+            <p>Vet.Recommended's Hill's history suggests they understand education-led premium selling, clinic trust, and long-cycle category building.</p>
+          </div>
+          <div class="card">
+            <h3>2. Portfolio-safe whitespace</h3>
+            <p>Recovery, renal, and hepatic support are not obvious conflicts with YuMOVE, Oxyfresh, Frontline, or the likely Vetnique expansion map.</p>
+          </div>
+          <div class="card">
+            <h3>3. Field structure exists</h3>
+            <p>Meeting notes indicate Vet.Recommended has eight sales people, with Bangkok and regional coverage. That matters because this cannot be solved by ecommerce alone.</p>
+          </div>
+          <div class="card">
+            <h3>4. Decision maker engagement</h3>
+            <p>Dr. Tienchai did not leave this as a polite conversation. He assigned Chayapat, which gives us an operator to work with.</p>
+          </div>
+          <div class="card">
+            <h3>5. Alternative distributor path</h3>
+            <p>Paul Nantopol and TPIA create a second path for importer/distributor validation, which protects us if Vet.Recommended moves slowly.</p>
+          </div>
+          <div class="card">
+            <h3>6. Product story is more defensible now</h3>
+            <p>Alfavet is no longer "German supplements." It is a vet-developed shelf for the moments after diagnosis, discharge, poor intake, and chronic management.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s10" class="slide compact">
+        <p class="kicker">Risk Control</p>
+        <h2>The plan only works if we respect the hard parts.</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Risk</th>
+              <th>Why it matters</th>
+              <th>Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DLD timeline</td>
+              <td>Thai import and animal-feed/product registration can be slow; partners mentioned up to 2 years.</td>
+              <td>Ask Chayapat to pre-screen 7 SKUs before any commercial commitment.</td>
+            </tr>
+            <tr>
+              <td>Claims risk</td>
+              <td>Recovery, renal, hepatic, appetite, and GI language can become medical claims if sloppy.</td>
+              <td>Use claim-safe wording and get Alfavet approved materials plus Thai regulatory review.</td>
+            </tr>
+            <tr>
+              <td>Portfolio conflict</td>
+              <td>Vet.Recommended will reject anything that competes with YuMOVE, Oxyfresh, Frontline, or Vetnique.</td>
+              <td>Lead with the offer/avoid chart before talking about SKUs.</td>
+            </tr>
+            <tr>
+              <td>Too many products</td>
+              <td>A broad catalog makes Alfavet look unfocused and creates DLD workload.</td>
+              <td>Start with 5-7 serious SKUs, then add only if the partner asks.</td>
+            </tr>
+            <tr>
+              <td>Weak evidence package</td>
+              <td>Vet.Recommended asked for science and clinical credibility; Thailand is not won by branding alone.</td>
+              <td>Send Paul Huppert a specific evidence request by product line.</td>
+            </tr>
+            <tr>
+              <td>Crowded gut category</td>
+              <td>Thailand already has probiotics, digestive supplements, and OEM gut products.</td>
+              <td>Use Dia Tab and DiaPaste PRO only as acute/post-antibiotic support, not daily gut wellness.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="s11" class="slide compact">
+        <p class="kicker">Next 30 Days</p>
+        <h2>Action plan that turns the trip into partner decisions.</h2>
+        <div class="grid two">
+          <div class="card">
+            <h3>Partner work</h3>
+            <ul>
+              <li>Send Chayapat the external 7-SKU priority pack and ask for DLD feasibility feedback.</li>
+              <li>Ask Vet.Recommended to identify internal no-go categories and competitor references by SKU.</li>
+              <li>Ask Paul Nantopol for 3-5 serious distributor/importer introductions.</li>
+              <li>Send Dr. Mink Wooly and RodiCare usage guide plus a case-feedback form.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Evidence work</h3>
+            <ul>
+              <li>Request Alfavet evidence package: composition, mechanism, studies, vet usage notes, regulatory precedents, and approved images.</li>
+              <li>Build Thai competitor matrix for recovery, renal, hepatic, acute GI, and small mammals.</li>
+              <li>Rank SKUs by DLD difficulty, conflict risk, clinical value, and first-order commercial potential.</li>
+              <li>Prepare 1-page dossiers for ReConvales Cat, ReConvales Dog, Energy, AntiPhos, HepatoSan, Dia Tab, and DiaPaste PRO.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid three">
+          <div class="card gold">
+            <h4>Decision target</h4>
+            <p>By day 30, know whether Vet.Recommended wants to sponsor a real DLD path for the first basket.</p>
+          </div>
+          <div class="card blue">
+            <h4>Backup target</h4>
+            <p>By day 30, have distributor alternatives through TPIA if Vet.Recommended is too slow or too conflicted.</p>
+          </div>
+          <div class="card">
+            <h4>Evidence target</h4>
+            <p>By day 30, have enough product evidence to stop sounding generic when discussing Alfavet superiority.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="s12" class="slide compact">
+        <p class="kicker">What I Need From Andrew</p>
+        <h2>Four decisions help turn this into a commercial push.</h2>
+        <div class="grid four">
+          <div class="card">
+            <div class="metric">01</div>
+            <h4>Strategic yes/no</h4>
+            <p>Do we want to treat Thailand as a serious Alfavet launch market, not just exploratory research?</p>
+          </div>
+          <div class="card">
+            <div class="metric">02</div>
+            <h4>Partner posture</h4>
+            <p>Do we prioritize Vet.Recommended first, or run Vet.Recommended and TPIA distributors in parallel from day one?</p>
+          </div>
+          <div class="card">
+            <div class="metric">03</div>
+            <h4>Budget lane</h4>
+            <p>Approve a 60-day work lane for regulatory counsel, translation, sample logistics, competitor data, and Thailand follow-up.</p>
+          </div>
+          <div class="card">
+            <div class="metric">04</div>
+            <h4>Success definition</h4>
+            <p>Choose the near-term win: DLD feasibility, distributor LOI, clinic pilot, or Thailand market-entry narrative.</p>
+          </div>
+        </div>
+        <p class="quote">Bottom line: the trip produced a real commercial route. The next phase is to turn relationship access into a product-specific Thailand decision.</p>
+      </section>
+
+      <section id="sources" class="slide compact">
+        <p class="kicker">Sources and Discipline</p>
+        <h2>What is sourced, and what is field intelligence.</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Status</th>
+              <th>How it is used</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Vet.Recommended distributed Hill's since 1992; THB 10M first year; THB 238M in 2008</td>
+              <td>Public industry article</td>
+              <td>Historical benchmark for channel-building ability, not current revenue.</td>
+            </tr>
+            <tr>
+              <td>Paul Nantopol as TPIA president; Chayapat as TPIA secretary-general</td>
+              <td>Public TPIA committee listing</td>
+              <td>Confirms network relevance and industry position.</td>
+            </tr>
+            <tr>
+              <td>TPIA association history and industry role</td>
+              <td>Public association profile</td>
+              <td>Supports the distributor-network track.</td>
+            </tr>
+            <tr>
+              <td>Vet.Recommended portfolio concerns, eight sales people, DLD timeline, Thai competition notes</td>
+              <td>Meeting intelligence</td>
+              <td>Used as internal planning logic; needs partner confirmation before external publication.</td>
+            </tr>
+            <tr>
+              <td>Alfavet SKU roles, product descriptions, media, and priority logic</td>
+              <td>Alfavet materials plus internal analysis</td>
+              <td>Used for preliminary pitch architecture; claims need local and Alfavet review.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="source-list" style="margin-top: 24px;">
+          <p><a href="https://www.petfoodindustry.com/news-newsletters/pet-food-news/article/15452874/petfood-industry-distributor-sees-sales-increase-in-thailand">Petfood Industry: Vet.Recommended / Hill's Thailand historical sales article</a></p>
+          <p><a href="https://www.thaipetproduct.com/committee">Thai Pet Product Industry Association: committee listing</a></p>
+          <p><a href="https://petfair-sea.com/list-company/thai-pet-product-industry-association-tpia/">Pet Fair SEA: TPIA association profile</a></p>
+          <p><a href="https://www.vetrecommended.co.th/">Vet.Recommended official site</a></p>
+          <p><a href="https://www.gryphon-inv.com/news/gryphon-investors-backed-vetnique-labs-to-acquire-u-k-maker-of-yumove/">Gryphon Investors: Vetnique acquisition of Lintbells / YuMOVE</a></p>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
